@@ -1,0 +1,86 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 13 de out. de 2025, 20:31:21
+    Author     : Duwann
+*/
+
+body {
+  background-color: #111;
+  font-family: Arial, sans-serif;
+}
+
+.card-login {
+  width: 850px;
+  height: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* Lado esquerdo */
+.card-left {
+  background-color: #0d47a1;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.card-left h3 {
+  margin-bottom: 10px;
+}
+
+.card-left button {
+  margin-top: 20px;
+  border-radius: 8px;
+  padding: 8px 20px;
+}
+
+/* Lado direito */
+.card-right {
+  background-color: #1c1c1c;
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-right h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 20px;
+  padding-left: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+/* Botão */
+.btn-login {
+  background-color: #0055ff;
+  color: white;
+  border-radius: 20px;
+}
+
+.btn-login:hover {
+  background-color: #003fcc;
+}
+
+.extra-links a {
+  color: #4da6ff;
+  text-decoration: none;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}

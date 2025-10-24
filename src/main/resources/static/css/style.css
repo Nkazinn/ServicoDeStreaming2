@@ -1,0 +1,90 @@
+body {
+    background-color: #2c2f38;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo da navbar injetada via Thymeleaf */
+#navbar-container nav {
+    background-color: #1f2229;
+    padding: 10px;
+}
+
+/* Lista de links na navbar */
+#navbar-container nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    align-items: center; /* garante alinhamento vertical */
+}
+
+/* Itens da lista */
+#navbar-container nav ul li {
+    display: inline-block;
+}
+
+/* Links da navbar */
+#navbar-container nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-style: italic;
+}
+
+
+h2 {
+    text-align: center;
+    color: white;
+    padding: 10px;
+    margin: 20px auto;
+    width: fit-content;
+}
+
+::placeholder {
+    color: white;
+}
+
+/* Alinhamento do container do formulário */
+.form-container {
+    margin-top: 30px;
+}
+
+/* Labels */
+label {
+    margin-top: 10px;
+    display: block;
+}
+
+/* Inputs, selects e textarea */
+input, select, textarea {
+    background-color: #1f2229;
+    border: 1px solid #444;
+    color: white;
+    padding: 8px;
+    width: 100%;
+    border-radius: 4px; 
+}
+
+/* Foco nos campos */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border: 1px solid #0066ff;
+}
+
+/* Botão */
+.btn-custom {
+    margin-top: 20px;
+    background-color: #0066ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-custom:hover {
+    background-color: #0051cc;
+}

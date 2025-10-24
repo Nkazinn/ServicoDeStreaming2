@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}"/>
+  
+  <!-- Estilo customizado -->
+  <link rel="stylesheet" th:href="@{/css/style.css}" /> 
+</head>
+
+<body class="bg-dark text-light">
+
+  <!-- Navbar -->
+  <div id="navbar-container" th:replace="~{navbar :: navbar}"></div>
+
+  <!-- Banner -->
+  <div class="container-fluid p-0 mt-4">
+    <img th:src="@{/imagens/banner.jpg}" class="img-fluid w-100" alt="Banner principal">
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="container mt-5 text-center">
+    <h2 class="bg-primary text-light rounded py-2">Sugestões</h2>
+    
+    <!-- Mensagem de erro -->
+    <div id="mensagem" th:if="${mensagem}" class="mb-3">
+      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <span th:text="${mensagem}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="mt-3">
+      <form id="formSugestao" action="#" th:action="@{/sugestoes}" method="post" class="mt-3 d-flex justify-content-center">
+          
+        <input type="text" id="sugestao" name="sugestao" class="w-50 me-2" placeholder="Compartilhe uma sugestão">
+        <button type="submit" class="btn btn-primary">Enviar</button>
+      </form>
+    </div>
+
+    <!-- Tabela -->
+    <div class="table-responsive mt-4">
+      <table class="table table-dark table-striped align-middle" id="tbSugestoes">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Data e Hora</th>
+            <th>Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="sugestao : ${sugestoes}">
+            <td th:text="${sugestao.nome}">Nome</td>
+            <td th:text="${#temporals.format(sugestao.dataHora, 'dd/MM/yyyy HH:mm')}">Data e Hora</td>
+            <td th:text="${sugestao.descricao}">Descrição</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+  <script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/js/home.js}"></script>
+  <script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100 bg-dark text-light">
+
+<div class="container card-login">
+  <div class="row">
+
+    <!-- Lado esquerdo -->
+    <div class="card-left col-md-5 d-flex flex-column justify-content-center align-items-center mt-0 mb-4">
+      <h3>Não possui uma conta?</h3>
+      <p>Cadastre-se e faça parte!</p>
+      <a th:href="@{/usuarios/novo}">
+        <button class="btn btn-light">Cadastrar</button>
+      </a>
+    </div>
+
+    <!-- Lado direito -->
+    <div class="card-right col-md-7 mb-4">
+      <h3>Faça o seu login</h3>
+
+      <!-- Mensagem de erro -->
+    <div id="mensagem" class="mb-3">
+      <div th:if="${mensagem}" class="alert alert-warning alert-dismissible fade show" role="alert">
+        <span th:text="${mensagem}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    </div>
+
+      <form th:action="@{/login}" method="post" id="formLogin">
+        <input type="email" name="email" class="form-control mb-3" placeholder="E-mail" required>
+        <input type="password" name="senha" class="form-control mb-3" placeholder="Senha" required>
+        <button type="submit" class="btn btn-login w-100">Login</button>
+      </form>
+
+      <div class="extra-links text-center mt-3">
+        <a th:href="@{/esqueci-senha}" onclick="return false;">Esqueceu a senha?</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>

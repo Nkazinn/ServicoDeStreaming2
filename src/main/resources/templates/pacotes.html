@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacotes</title>
+  <!-- Jquery -->
+  <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+  <!-- Jquery Validation -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.js"></script>
+  <!-- Jquery Mask -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+  <!-- CSS customizado -->
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- NAVBAR -->
+  <div id="navbar-container" th:replace="~{navbar :: navbar}"></div>
+
+  <!-- TÍTULO -->
+  <div class="text-center mt-4">
+    <h2 class="bg-primary rounded">Compre o seu Pacote!!</h2>
+  </div>
+  
+    <div id="mensagem" th:if="${mensagem}" class="mb-3">
+      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <span th:text="${mensagem}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    </div>
+
+  <!-- FORMULÁRIO -->
+  <div class="container form-container mt-3">
+    <form th:action="@{/pacotes/comprar}" method="post" id="formPacote">
+      <div class="row">
+
+        <!-- Coluna Esquerda -->
+        <div class="col-md-4">
+          <label for="pacote">Pacotes:</label>
+          <select id="pacote" name="pacoteId" class="">
+            <option th:each="p : ${pacotes}" 
+                    th:value="${p.id}" 
+                    th:text="${p.nome + ' - R$ ' + p.valor}">Pacote 1</option>
+          </select>
+
+          <label for="pagamento" class="mt-3">Forma de pagamento:</label>
+          <select id="pagamento" name="pagamento" class="">
+            <option>Débito</option>
+            <option>Crédito</option>
+            <option>Pix</option>
+          </select>
+
+          <button type="submit" class="btn btn-success mt-4">Comprar</button>
+        </div>
+
+        <!-- Coluna Direita -->
+        <div class="col-md-8">
+          <label for="cartao">Número do cartão:</label>
+          <input type="text" id="cartao" name="cartao" placeholder="xxxx xxxx xxxx xxxx" class="">
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <label for="validade">Validade:</label>
+              <input type="text" id="validade" name="validade" placeholder="MM/AA" class="">
+            </div>
+            <div class="col-md-6">
+              <label for="codigo">Código de segurança:</label>
+              <input type="text" id="codigo" name="codigo" placeholder="xxx" class="">
+            </div>
+          </div>
+
+          <label for="nome" class="mt-3">Nome completo:</label>
+          <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" class="">
+
+          <label for="cpf" class="mt-3">CPF:</label>
+          <input type="text" id="cpf" name="cpf" placeholder="xxx.xxx.xxx-xx" class="">
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <label for="telefone">Telefone:</label>
+              <input type="text" id="telefone" name="telefone" placeholder="(xx) xxxxx-xxxx" class="">
+            </div>
+            <div class="col-md-6">
+              <label for="nascimento">Data de nascimento:</label>
+              <input type="date" id="nascimento" name="nascimento" class="">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+  <!-- Scripts customizados -->
+  <script th:src="@{/js/pacotesValidacao.js}"></script>
+  <script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

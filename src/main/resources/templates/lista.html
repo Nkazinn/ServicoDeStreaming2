@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Conteúdos</title>
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- Navbar -->
+  <div id="navbar-container" th:replace="~{navbar :: navbar}"></div>
+
+  <div class="container mt-4">
+   <h2 class="bg-primary p-2 rounded">Lista de Conteúdos</h2>
+   
+       <!-- Mensagem de alerta -->
+    <div id="mensagem" th:if="${mensagem}" class="mb-3">
+      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <span th:text="${mensagem}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    </div>
+
+    <!-- Pesquisa -->
+    <input type="text" id="pesquisa" class="mb-3" placeholder="Pesquisar por título">
+
+    <!-- Resultado -->
+    <div id="resultado" class="bg-secondary p-4 rounded">
+      <p>Nenhum item carregado...</p>
+    </div>
+
+  <!-- Scripts -->
+  <script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/js/lista.js}"></script>
+  <script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

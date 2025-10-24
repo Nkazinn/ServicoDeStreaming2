@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Conteúdo</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- Navbar (fragmento Thymeleaf) -->
+  <div id="navbar-container" th:replace="~{navbar :: navbar}"></div>
+
+  <!-- TÍTULO -->
+  <h2 class="text-center bg-primary text-white py-2 mt-3 rounded" style="width: fit-content; margin: 20px auto;">
+    Adicione novos conteúdos ao sistema.
+  </h2>
+
+  <!-- FORMULÁRIO -->
+  <div class="container">
+    <form th:action="@{/cadastroSerie/salvar}" method="post" th:object="${conteudo}" class="needs-validation" novalidate>
+      <div class="row">
+        <!-- Coluna Esquerda -->
+        <div class="col-md-8">
+          <label for="titulo">Título:</label>
+          <input type="text" id="titulo" th:field="*{titulo}" class=" mb-3" required />
+
+          <label for="quantiEpisodio">Quantidade de episódios:</label>
+          <input type="text" id="quantiEpisodio" th:field="*{quantiEpisodio}" class=" mb-3" required />
+
+          <label for="dataLancamento">Data de lançamento:</label>
+          <input type="date" id="dataLancamento" th:field="*{dataLancamento}" class=" mb-3" required />
+
+          <label for="autor">Autor:</label>
+          <input type="text" id="autor" th:field="*{autor}" class=" mb-3" required />
+
+          <label for="descricao">Descrição:</label>
+          <textarea id="descricao" th:field="*{descricao}" rows="4" class=" mb-3" required></textarea>
+
+          <label for="url">URL do vídeo:</label>
+          <input type="url" id="url" th:field="*{url}" class=" mb-3" placeholder="https://exemplo.com/video" />
+        </div>
+
+        <!-- Coluna Direita -->
+        <div class="col-md-4">
+          <label for="tipoConteudo">Tipo:</label>
+          <select id="tipoConteudo" th:field="*{tipoConteudo}" class="mb-3" required>
+            <option value="">Selecione</option>
+            <option value="anime">Anime</option>
+            <option value="manga">Mangá</option>
+            <option value="filmes">Filme</option>
+            <option value="séries">Série</option>
+            <option value="livros">Livro</option>
+            <option value="video">Video</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success mt-3">Cadastrar</button>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/js/auth.js}"></script>
+</body>
+</html>
